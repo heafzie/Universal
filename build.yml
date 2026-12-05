@@ -1,0 +1,41 @@
+name: Build UniversalTool Android ARM64
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r25c
+          add-to-path: true
+
+      - name: Clone Dear ImGui
+        run: |
+          mkdir -p third_party
+          git clone --depth 1 https://github.com/ocornut/imgui.git third_party/imgui
+
+      - name: Configure & Build libUniversalTool.so (arm64-v8a)
+        run: |
+          cmake -B build \
+            -DCMAKE_TOOLCHAIN_FILE=${{ steps.setup-ndk.outputs.ndk-path }}/build/cmake/android.toolchain.cmake \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-24 \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release -j$(nproc)
+
+      - name: Upload libUniversalTool.so Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UniversalTool-arm64-v8a
+          path: build/libUniversalTool.so
