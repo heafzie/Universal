@@ -346,7 +346,8 @@ JNIEXPORT void JNICALL nativeOnText(JNIEnv* env, jclass, jstring jText) {
         for (jsize i = 0; i < len; ++i) {
             unsigned int ch = static_cast<unsigned int>(chars[i]);
             if (ch == '
-' || ch == '') {
+' || ch == '
+') {
                 PushInputEvent({InputEventType::KEY_ENTER, 0, 0, 0});
             } else if (ch >= 32) {
                 PushInputEvent({InputEventType::KEY_CHAR, 0, 0, ch});
@@ -813,7 +814,7 @@ void UpdateRect(UiRect& target, bool isVisible) {
 bool InputTextWithClear(const char* label, const char* idSuffix, char* buf, size_t bufSize) {
     std::string clearBtn = std::string("X##clr_") + idSuffix;
     if (ImGui::SmallButton(clearBtn.c_str())) {
-        buf[0] = ' ';
+        buf[0] = '�';
     }
     ImGui::SameLine(0.0f, 6.0f);
     return ImGui::InputText(label, buf, bufSize);
