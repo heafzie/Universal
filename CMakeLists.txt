@@ -45,7 +45,6 @@ add_library(UniversalTool SHARED
 )
 
 target_link_libraries(UniversalTool
-    dobby
     EGL
     GLESv3
     android
